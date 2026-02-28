@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <radialGradient id="orb-outer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.7"/>
+      <stop offset="80%" stop-color="#d97706" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#92400e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-inner" cx="40%" cy="38%" r="40%">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#fbbf24" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb-core" cx="45%" cy="42%" r="25%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="url(#orb-outer)" filter="url(#glow)"/>
+  <circle cx="100" cy="100" r="65" fill="url(#orb-inner)"/>
+  <circle cx="100" cy="100" r="35" fill="url(#orb-core)"/>
+  <circle cx="88" cy="90" r="12" fill="#fffbeb" fill-opacity="0.15"/>
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="1"/>
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#fbbf24" stroke-opacity="0.1" stroke-width="0.5"/>
+  <circle cx="100" cy="100" r="85" fill="none" stroke="#f59e0b" stroke-opacity="0.08" stroke-width="0.5"/>
+</svg>

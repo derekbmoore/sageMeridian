@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sage-meridian"
+version = "0.1.0"
+description = "Sage Meridian — the Chief Storyteller agent for the Context Ecology"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "temporalio>=1.9",
+    "anthropic>=0.42",
+    "openai>=1.60",
+    "google-genai>=1.5",
+    "azure-identity>=1.19",
+    "azure-storage-file-share>=12.19",
+    "httpx>=0.28",
+    "python-jose[cryptography]>=3.3",
+    "passlib[bcrypt]>=1.7",
+    "python-multipart>=0.0.18",
+    "pillow>=11.1",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.28",
+    "ruff>=0.9",
+]
+
+[tool.setuptools.packages.find]
+include = ["sage*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
